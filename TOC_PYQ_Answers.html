@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory of Computation – PYQ Answers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161d;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #e8c547;
+    --accent2: #5b8dee;
+    --accent3: #e05c7a;
+    --text: #dde3f0;
+    --muted: #8892aa;
+    --code-bg: #0a0c10;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #161b2e 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(91,141,238,0.12) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,197,71,0.12);
+    border: 1px solid rgba(232,197,71,0.35);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 15px; font-style: italic; }
+  /* NAV */
+  .toc-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.25);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-sub { color: var(--muted); font-size: 13px; font-style: italic; }
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(232,197,71,0.3); }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-num.b { color: var(--accent2); background: rgba(91,141,238,0.1); border-color: rgba(91,141,238,0.2); }
+  .q-num.c { color: var(--accent3); background: rgba(224,92,122,0.1); border-color: rgba(224,92,122,0.2); }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+  .q-toggle {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+  .q-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-body { display: block; }
+  .answer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 16px 0 10px;
+    opacity: 0.7;
+  }
+  .q-body p { margin-bottom: 12px; color: #c5cde0; font-size: 15px; }
+  .q-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--accent);
+    margin: 18px 0 8px;
+    font-weight: 700;
+  }
+  .q-body ul, .q-body ol {
+    padding-left: 22px;
+    margin-bottom: 12px;
+    color: #c5cde0;
+  }
+  .q-body li { margin-bottom: 6px; font-size: 15px; }
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #a8d8ea;
+    margin: 12px 0;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.6;
+  }
+  .highlight-box {
+    background: rgba(232,197,71,0.05);
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #d4b84a;
+  }
+  .info-box {
+    background: rgba(91,141,238,0.06);
+    border: 1px solid rgba(91,141,238,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #8baee8;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th {
+    background: rgba(232,197,71,0.1);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: #c5cde0;
+    font-size: 14px;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+    border: 1px solid;
+  }
+  .tag-easy { color: #5fba7d; border-color: #5fba7d; background: rgba(95,186,125,0.08); }
+  .tag-med { color: var(--accent); border-color: var(--accent); background: rgba(232,197,71,0.08); }
+  .tag-hard { color: var(--accent3); border-color: var(--accent3); background: rgba(224,92,122,0.08); }
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .search-bar input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: rgba(232,197,71,0.5); }
+  .search-bar input::placeholder { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">4E1306 · Theory of Computation</div>
+  <h1>PYQ <span>Answer Guide</span></h1>
+  <p>B.Tech IV Sem · 2023, 2024, 2025 Exams · CS, IT, AID, CAI, CCS, CDS, CIT</p>
+</div>
+
+<nav class="toc-nav">
+  <button class="nav-btn active" onclick="showSection('partA')">📋 Part A – Short Answers</button>
+  <button class="nav-btn" onclick="showSection('partB')">🔧 Part B – Analytical</button>
+  <button class="nav-btn" onclick="showSection('partC')">🧠 Part C – Descriptive</button>
+</nav>
+
+<div class="container">
+
+<!-- ===================== PART A ===================== -->
+<div id="partA" class="section active">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div>
+      <div class="section-title">Part A — Short Answer Questions</div>
+      <div class="section-sub">Answer up to 25 words · All compulsory · 2 marks each</div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·1</span>
+      <span class="q-text">What are acceptors and transducers in the context of a Turing Machine?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p><strong>Acceptors</strong> are Turing Machines that only say "yes" or "no" to a given input string. They decide whether the input belongs to a particular language. If yes → machine halts in an accept state; if no → it halts in a reject state or loops forever.</p>
+      <p><strong>Transducers</strong> are Turing Machines that actually produce an output. They take an input string and transform it into some output string written on the tape — like a function that computes something (e.g., addition, multiplication).</p>
+      <div class="highlight-box">💡 Simple way to remember: Acceptors = judges (yes/no), Transducers = workers (input → output)</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·2</span>
+      <span class="q-text">Define a Finite Automata (FA). / Give the mathematical definition of finite automaton.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A <strong>Finite Automaton</strong> is the simplest type of computing machine. It reads an input string one symbol at a time, moves between states, and either accepts or rejects the string at the end.</p>
+      <h4>Formal (Mathematical) Definition</h4>
+      <p>A Finite Automaton is a 5-tuple: <strong>M = (Q, Σ, δ, q₀, F)</strong></p>
+      <ul>
+        <li><strong>Q</strong> = Finite set of states</li>
+        <li><strong>Σ</strong> = Input alphabet (set of allowed symbols)</li>
+        <li><strong>δ</strong> = Transition function: Q × Σ → Q (tells which state to go to next)</li>
+        <li><strong>q₀ ∈ Q</strong> = Start (initial) state</li>
+        <li><strong>F ⊆ Q</strong> = Set of final (accepting) states</li>
+      </ul>
+      <div class="info-box">A string is accepted if, after reading all characters, the machine ends in a state from F.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·3</span>
+      <span class="q-text">Write applications of Mealy and Moore machines.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>Both Mealy and Moore machines are <strong>finite state machines that produce output</strong> (unlike regular FAs which only accept/reject).</p>
+      <h4>Mealy Machine Applications</h4>
+      <ul>
+        <li>Computing 1's complement and 2's complement of binary numbers</li>
+        <li>Sequence detectors in digital circuits</li>
+        <li>Serial adders (adding two binary numbers)</li>
+        <li>Protocol parsers in networking</li>
+      </ul>
+      <h4>Moore Machine Applications</h4>
+      <ul>
+        <li>Traffic light controllers</li>
+        <li>Vending machine logic</li>
+        <li>Elevator control systems</li>
+        <li>Digital lock systems</li>
+      </ul>
+      <div class="highlight-box">Key difference: Mealy output depends on current state + input; Moore output depends only on current state.</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·4</span>
+      <span class="q-text">What are computable functions?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A function f is called <strong>computable</strong> if there exists a Turing Machine that, for any valid input, eventually halts and gives the correct output f(input) on its tape.</p>
+      <p>In simple words: a function is computable if a computer program (algorithm) can calculate it in finite time.</p>
+      <h4>Examples of Computable Functions</h4>
+      <ul>
+        <li>Addition: f(a, b) = a + b</li>
+        <li>Multiplication: f(a, b) = a × b</li>
+        <li>Sorting a list of numbers</li>
+        <li>Finding GCD of two numbers</li>
+      </ul>
+      <div class="info-box">Not all functions are computable! The Halting Problem is a famous example of a non-computable function.</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·5</span>
+      <span class="q-text">Define any one closure property of regular sets.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>Regular languages are <strong>closed under union</strong>. This means: if L₁ and L₂ are both regular languages, then L₁ ∪ L₂ (all strings that belong to either L₁ or L₂) is also a regular language.</p>
+      <h4>Other closure properties of regular sets</h4>
+      <ul>
+        <li><strong>Concatenation:</strong> L₁·L₂ is regular</li>
+        <li><strong>Kleene Star:</strong> L* is regular</li>
+        <li><strong>Complement:</strong> L̄ is regular</li>
+        <li><strong>Intersection:</strong> L₁ ∩ L₂ is regular</li>
+        <li><strong>Reversal:</strong> L^R is regular</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·6</span>
+      <span class="q-text">Show that the grammar S → aB | ab, A → aAB | a, B → Abb | b is ambiguous.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A grammar is <strong>ambiguous</strong> if there exists at least one string that can be derived in two or more different ways (two different parse trees or two different leftmost derivations).</p>
+      <p>For the grammar S → aB | ab, consider the string <strong>"ab"</strong>:</p>
+      <h4>Derivation 1</h4>
+      <div class="code-block">S → ab  (using S → ab directly)</div>
+      <h4>Derivation 2</h4>
+      <div class="code-block">S → aB → ab  (using S → aB, then B → b)</div>
+      <p>The string "ab" has two different derivations → grammar is <strong>ambiguous</strong>.</p>
+      <div class="highlight-box">💡 Ambiguity = one string, multiple parse trees. It causes problems in compiler design because the meaning of a program would be unclear.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·7</span>
+      <span class="q-text">Describe the Context-Sensitive Grammar (CSG). / Explain Chomsky Hierarchy.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A <strong>Context-Sensitive Grammar (CSG)</strong> is a grammar where every production rule has the form: <strong>αAβ → αγβ</strong>, where A is a non-terminal and γ is non-empty. The "context" (α and β) must remain the same on both sides.</p>
+      <p>This means: non-terminal A can only be replaced by γ when it appears in the specific context α...β.</p>
+      <h4>Chomsky Hierarchy (from most to least restricted)</h4>
+      <table>
+        <tr><th>Type</th><th>Grammar</th><th>Language</th><th>Machine</th></tr>
+        <tr><td>Type 0</td><td>Unrestricted</td><td>Recursively Enumerable</td><td>Turing Machine</td></tr>
+        <tr><td>Type 1</td><td>Context-Sensitive</td><td>Context-Sensitive</td><td>Linear Bounded Automaton</td></tr>
+        <tr><td>Type 2</td><td>Context-Free</td><td>Context-Free</td><td>Pushdown Automaton</td></tr>
+        <tr><td>Type 3</td><td>Regular</td><td>Regular</td><td>Finite Automaton</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·8</span>
+      <span class="q-text">What is NP Complete and NP Hard problem?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>NP (Non-deterministic Polynomial)</h4>
+      <p>Problems whose solution can be <em>verified</em> in polynomial time (even if finding the solution is hard).</p>
+      <h4>NP-Hard</h4>
+      <p>A problem H is NP-Hard if every problem in NP can be reduced to H in polynomial time. NP-Hard problems are at least as hard as the hardest NP problems. They may or may not be in NP.</p>
+      <h4>NP-Complete</h4>
+      <p>A problem is NP-Complete if it is both:</p>
+      <ul>
+        <li>In NP (solution is verifiable in polynomial time), AND</li>
+        <li>NP-Hard (every NP problem reduces to it)</li>
+      </ul>
+      <div class="highlight-box">Examples: SAT problem (first NP-Complete), Travelling Salesman Problem, Graph Coloring, Hamiltonian Path.</div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·9</span>
+      <span class="q-text">What is the use of Null Production and Unit Production?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Null Production (ε-production)</h4>
+      <p>A production of the form A → ε (A derives the empty string). These allow grammars to generate the empty string. We eliminate null productions when converting to Chomsky Normal Form (CNF), but they are useful for making grammars simpler initially.</p>
+      <h4>Unit Production</h4>
+      <p>A production of the form A → B where both are non-terminals. Unit productions allow one variable to "stand for" another. They are also eliminated in CNF conversion.</p>
+      <div class="info-box">Both are eliminated during grammar simplification (converting to CNF/GNF) to make parsing algorithms more efficient.</div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·10</span>
+      <span class="q-text">What is a recursively enumerable language?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A language L is <strong>Recursively Enumerable (RE)</strong> if there exists a Turing Machine that:</p>
+      <ul>
+        <li>Halts and <em>accepts</em> every string that belongs to L</li>
+        <li>Either halts and <em>rejects</em>, or runs forever for strings NOT in L</li>
+      </ul>
+      <p>Also called <strong>Type-0 languages</strong>. They are the most general class — generated by unrestricted grammars.</p>
+      <div class="highlight-box">Recursive languages ⊂ Recursively Enumerable languages ⊂ All languages<br>RE languages: TM may loop on rejection. Recursive: TM always halts.</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·11</span>
+      <span class="q-text">Design a DFA which accepts strings with even number of 1's on S = {0, 1}.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>We need a DFA over {0,1} that accepts strings having 0, 2, 4, 6, … (even count) of 1s.</p>
+      <h4>States</h4>
+      <ul>
+        <li><strong>q₀</strong> (start, accept state) = even number of 1s seen so far</li>
+        <li><strong>q₁</strong> = odd number of 1s seen so far</li>
+      </ul>
+      <h4>Transition Table</h4>
+      <table>
+        <tr><th>State</th><th>Input 0</th><th>Input 1</th></tr>
+        <tr><td>→ q₀ (accept)</td><td>q₀</td><td>q₁</td></tr>
+        <tr><td>q₁</td><td>q₁</td><td>q₀</td></tr>
+      </table>
+      <div class="info-box">Reading 0 doesn't change the parity of 1s, so we stay in the same state. Reading 1 flips the parity.</div>
+      <p>Accepted: "", "0", "11", "00", "101", "110" | Rejected: "1", "01", "001"</p>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·12</span>
+      <span class="q-text">What is ambiguity? Explain with example.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>A Context-Free Grammar is <strong>ambiguous</strong> if some string in the language can be generated by two or more different leftmost derivations (or equivalently has two or more parse trees).</p>
+      <h4>Example</h4>
+      <p>Grammar: S → S + S | S * S | a</p>
+      <p>String: <strong>a + a * a</strong></p>
+      <div class="code-block">Parse Tree 1:           Parse Tree 2:
+      S                         S
+    / | \                     / | \
+   S  +   S                  S  *   S
+   |     / | \             / | \    |
+   a    S  *  S           S  +  S   a
+        |     |           |     |
+        a     a           a     a</div>
+      <p>Two different trees → grammar is ambiguous. This is why math needs operator precedence rules!</p>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·13</span>
+      <span class="q-text">What is the difference between Finite Automata and Pushdown Automata?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <table>
+        <tr><th>Feature</th><th>Finite Automata (FA)</th><th>Pushdown Automata (PDA)</th></tr>
+        <tr><td>Memory</td><td>No extra memory — only current state</td><td>Has an infinite stack (extra memory)</td></tr>
+        <tr><td>Language Type</td><td>Recognizes Regular Languages</td><td>Recognizes Context-Free Languages</td></tr>
+        <tr><td>Power</td><td>Less powerful</td><td>More powerful than FA</td></tr>
+        <tr><td>Example Language</td><td>aⁿ (n≥0), strings ending in "ab"</td><td>aⁿbⁿ, palindromes</td></tr>
+        <tr><td>Grammar Type</td><td>Regular Grammar (Type 3)</td><td>Context-Free Grammar (Type 2)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·14</span>
+      <span class="q-text">What is Halting Problem?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>The <strong>Halting Problem</strong>: Given a Turing Machine M and an input string w, will M ever halt (stop running) on input w, or will it run forever?</p>
+      <p>Alan Turing proved in 1936 that <strong>no algorithm can solve this for all possible (M, w) pairs</strong>. It is undecidable.</p>
+      <h4>Proof Idea (by contradiction)</h4>
+      <p>Assume a machine H(M, w) exists that solves halting. Build a new machine D that uses H on itself. D(D) leads to a contradiction — hence H cannot exist.</p>
+      <div class="highlight-box">The Halting Problem is the most famous undecidable problem. It proves limits of computation.</div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num">A·15</span>
+      <span class="q-text">Is L = {a²ⁿ / n ≥ 1} regular? / List problems belonging to polynomial class.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Is L = {a²ⁿ | n ≥ 1} regular?</h4>
+      <p><strong>No, this language is not regular.</strong> It contains strings: a², a⁴, a⁸, a¹⁶, … (powers of 2). The pumping lemma can be used to prove this — no finite automaton can track exponentially growing counts.</p>
+      <h4>Problems in Polynomial Class (P)</h4>
+      <ul>
+        <li>Sorting (Merge Sort, Quick Sort) — O(n log n)</li>
+        <li>Shortest Path (Dijkstra's Algorithm) — O(n²)</li>
+        <li>Matrix Multiplication — O(n³)</li>
+        <li>String Matching — O(n·m)</li>
+        <li>Minimum Spanning Tree (Kruskal, Prim)</li>
+        <li>Linear Programming (Polynomial time algorithms exist)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PART B ===================== -->
+<div id="partB" class="section">
+  <div class="section-header">
+    <div class="section-icon">🔧</div>
+    <div>
+      <div class="section-title">Part B — Analytical Questions</div>
+      <div class="section-sub">Word limit 100 · Attempt any 5 · 4 marks each</div>
+    </div>
+  </div>
+
+  <!-- B1 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·1</span>
+      <span class="q-text">Describe tractable, intractable, and undecidability problems in computation.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>1. Tractable Problems</h4>
+      <p>Problems that can be solved by an algorithm in <strong>polynomial time</strong> — i.e., time complexity is O(nᵏ) for some constant k. These are practically solvable even for large inputs.</p>
+      <p><strong>Examples:</strong> Sorting, searching, shortest path, matrix operations, string matching.</p>
+      <h4>2. Intractable Problems</h4>
+      <p>Problems for which no polynomial-time algorithm is known (or proven not to exist). They belong to NP-Hard or NP-Complete classes. Solving them exactly requires exponential time.</p>
+      <p><strong>Examples:</strong> Travelling Salesman Problem (exact solution), Graph Coloring, Knapsack, Boolean Satisfiability (SAT).</p>
+      <div class="info-box">Intractable ≠ Impossible. We can often find approximate or heuristic solutions efficiently.</div>
+      <h4>3. Undecidable Problems</h4>
+      <p>Problems for which <strong>no algorithm exists at all</strong> — not even an exponential one. No Turing Machine can solve them for all inputs.</p>
+      <p><strong>Examples:</strong></p>
+      <ul>
+        <li>Halting Problem: Does program P halt on input w?</li>
+        <li>Post's Correspondence Problem</li>
+        <li>Deciding if two grammars generate the same language</li>
+      </ul>
+      <div class="highlight-box">
+        Tractable ⊂ Intractable ⊂ Undecidable — in terms of computational difficulty.<br>
+        P ⊆ NP ⊆ NP-Hard / Undecidable
+      </div>
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·2</span>
+      <span class="q-text">Discuss Turing machine as language acceptors and transducers. Construct TM for L = {aⁿbⁿcⁿ | n ≥ 1}.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>TM as Language Acceptor</h4>
+      <p>A TM is a language acceptor when it determines if an input string belongs to a language. It halts in an accept state for strings in the language and rejects (or loops) for strings not in it.</p>
+      <h4>TM as Transducer</h4>
+      <p>A TM acts as a transducer when it computes a function — reading input and producing output on the tape. Example: computing f(n) = n².</p>
+      <h4>TM for L = {aⁿbⁿcⁿ | n ≥ 1}</h4>
+      <p><strong>Strategy:</strong> Mark one 'a', one 'b', one 'c' at a time using X, Y, Z markers. Repeat until all are marked.</p>
+      <div class="code-block">States: q0, q1, q2, q3, q4, q5(accept)
+
+Step-by-step for input "aabbcc":
+1. From q0: scan right, replace first 'a' with X → go to q1
+2. From q1: skip a's, replace first 'b' with Y → go to q2
+3. From q2: skip b's, replace first 'c' with Z → go to q3
+4. From q3: scan left back to X → go to q0
+5. Repeat until all a's are X
+6. Verify all b's are Y and c's are Z → accept
+
+Key Transitions:
+q0, a → q1, X, R   (mark an 'a')
+q1, a → q1, a, R   (skip a's)
+q1, Y → q1, Y, R   (skip marked b's)
+q1, b → q2, Y, R   (mark a 'b')
+q2, b → q2, b, R   (skip b's)
+q2, Z → q2, Z, R   (skip marked c's)
+q2, c → q3, Z, L   (mark a 'c')
+q3, * → q3, *, L   (scan left)
+q3, X → q0, X, R   (back to start for next round)
+q0, Y → q4, Y, R   (all a's done, verify)
+q4, Y → q4, Y, R   (skip Y's)
+q4, Z → q4, Z, R   (skip Z's)
+q4, B → q5, B, R   (blank = accept!)</div>
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·3</span>
+      <span class="q-text">What is the role of CFG for PDA? Construct PDA for L = {aⁿb²ⁿ | n ≥ 1}.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Role of CFG for PDA</h4>
+      <p>Every Context-Free Grammar (CFG) has an equivalent Pushdown Automaton (PDA), and vice versa. The PDA simulates the grammar's derivation steps using its stack:</p>
+      <ul>
+        <li>Start symbol is pushed onto the stack</li>
+        <li>Grammar productions are applied by replacing non-terminals on stack</li>
+        <li>Terminals are matched against input characters</li>
+        <li>String is accepted when stack is empty and input is fully consumed</li>
+      </ul>
+      <div class="info-box">CFG is the language specification; PDA is the machine that recognizes it. They are two sides of the same coin.</div>
+      <h4>PDA for L = {aⁿb²ⁿ | n ≥ 1}</h4>
+      <p><strong>Idea:</strong> For each 'a' read, push TWO symbols on stack. For each 'b' read, pop ONE symbol. Accept when stack is empty after reading all input.</p>
+      <div class="code-block">States: q0 (start), q1, q2 (accept)
+Stack symbols: Z (bottom marker), A
+
+Transitions:
+δ(q0, a, Z) = (q0, AAZ)   push 2 A's for first 'a'
+δ(q0, a, A) = (q0, AAA)   push 2 A's for each subsequent 'a'
+δ(q0, b, A) = (q1, ε)     start reading b's, pop one A per b
+δ(q1, b, A) = (q1, ε)     continue popping
+δ(q1, ε, Z) = (q2, ε)     stack has only bottom marker → accept</div>
+      <p>Example trace for "abb": push AA → push AA(total AAAA) → pop A on 'b' → pop A on 'b' → wait, for n=1: "abb" → push AA on 'a', pop A on 'b', pop A on 'b' → empty → accept ✓</p>
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·4</span>
+      <span class="q-text">Distinguish CNF and GNF with examples. Explain problems related to them.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Chomsky Normal Form (CNF)</h4>
+      <p>A CFG is in CNF if every production is of one of these two forms:</p>
+      <ul>
+        <li>A → BC (exactly two non-terminals), OR</li>
+        <li>A → a (exactly one terminal)</li>
+      </ul>
+      <div class="code-block">Example CNF Grammar (for aabb):
+S → AB
+A → AS | a
+B → SB | b</div>
+      <h4>Greibach Normal Form (GNF)</h4>
+      <p>A CFG is in GNF if every production starts with exactly one terminal, followed by zero or more non-terminals:</p>
+      <p>A → aα, where a ∈ Σ and α ∈ V*</p>
+      <div class="code-block">Example GNF Grammar:
+S → aAB | bB
+A → aA | a
+B → bB | b</div>
+      <table>
+        <tr><th>Feature</th><th>CNF</th><th>GNF</th></tr>
+        <tr><td>Production Form</td><td>A→BC or A→a</td><td>A→aα</td></tr>
+        <tr><td>Use</td><td>CYK parsing algorithm</td><td>Top-down parsing, TM simulation</td></tr>
+        <tr><td>Binary tree</td><td>Yes, always binary</td><td>Not necessarily</td></tr>
+      </table>
+      <h4>Problems</h4>
+      <ul>
+        <li>Conversion is complex and increases grammar size significantly</li>
+        <li>CNF cannot have ε-productions (except S → ε)</li>
+        <li>GNF elimination of left recursion can be tedious</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·5</span>
+      <span class="q-text">Explain the Chomsky classification with a suitable example of each grammar.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Type 3 — Regular Grammar</h4>
+      <p>Productions of the form: A → aB or A → a (right-linear) or A → Ba (left-linear)</p>
+      <div class="code-block">Example: L = {aⁿ | n ≥ 0}
+S → aS | ε</div>
+      <p>Recognized by: Finite Automaton</p>
+      <h4>Type 2 — Context-Free Grammar (CFG)</h4>
+      <p>Productions: A → α where A is a single non-terminal, α is any string</p>
+      <div class="code-block">Example: L = {aⁿbⁿ | n ≥ 1}
+S → aSb | ab</div>
+      <p>Recognized by: Pushdown Automaton</p>
+      <h4>Type 1 — Context-Sensitive Grammar (CSG)</h4>
+      <p>Productions: αAβ → αγβ where |γ| ≥ 1 (no shrinking)</p>
+      <div class="code-block">Example: L = {aⁿbⁿcⁿ | n ≥ 1}
+S → aSBC | aBC
+CB → BC
+aB → ab
+bB → bb
+bC → bc
+cC → cc</div>
+      <p>Recognized by: Linear Bounded Automaton</p>
+      <h4>Type 0 — Unrestricted Grammar</h4>
+      <p>No restrictions on productions. Any string can appear on either side.</p>
+      <div class="code-block">Example: L = {w | w is accepted by some TM}
+Productions can be anything: αAβ → γ</div>
+      <p>Recognized by: Turing Machine</p>
+    </div>
+  </div>
+
+  <!-- B6 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·6</span>
+      <span class="q-text">Discuss the equivalence of DFA and NFA. / Convert NFA to equivalent DFA.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>DFA vs NFA</h4>
+      <table>
+        <tr><th>DFA</th><th>NFA</th></tr>
+        <tr><td>Exactly one transition per symbol per state</td><td>Can have 0, 1, or many transitions per symbol</td></tr>
+        <tr><td>No ε-transitions</td><td>Can have ε-transitions</td></tr>
+        <tr><td>Deterministic — one path</td><td>Non-deterministic — multiple paths</td></tr>
+        <tr><td>Easier to implement</td><td>Easier to design</td></tr>
+      </table>
+      <h4>Equivalence</h4>
+      <p>For every NFA, there exists an equivalent DFA that accepts the same language. We convert using the <strong>Subset Construction (Powerset) method</strong>.</p>
+      <h4>NFA → DFA Conversion (Subset Construction)</h4>
+      <p>Given NFA with states {q0, q1, q2}, start at ε-closure(q0):</p>
+      <div class="code-block">1. Start state of DFA = ε-closure({q0})
+2. For each DFA state S and input symbol a:
+   Compute ε-closure(δ*(S, a)) — this is the new DFA state
+3. Repeat until no new states are discovered
+4. Any DFA state containing an NFA accept state is a DFA accept state
+
+The DFA may have up to 2ⁿ states for an n-state NFA (worst case)</div>
+      <div class="info-box">Both DFA and NFA recognize exactly the class of Regular Languages. NFA is more compact; DFA is easier to implement in hardware/software.</div>
+    </div>
+  </div>
+
+  <!-- B7 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·7</span>
+      <span class="q-text">Construct the CSG for the language L = {aⁿbⁿcⁿ | n ≥ 1}.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>This is a classic context-sensitive language (NOT context-free, as proven by pumping lemma for CFLs).</p>
+      <h4>CSG Productions</h4>
+      <div class="code-block">1.  S → aSBC   (add one each of a, B, C)
+2.  S → aBC    (base case: one a, one B, one C)
+3.  CB → BC    (allow B and C to commute/rearrange)
+4.  aB → ab    (replace B adjacent to a with b)
+5.  bB → bb    (propagate b replacement)
+6.  bC → bc    (replace C adjacent to b with c)
+7.  cC → cc    (propagate c replacement)</div>
+      <h4>Example: Deriving "aabbcc" (n=2)</h4>
+      <div class="code-block">S → aSBC → aaBCBC 
+  → aaBBCC  (using CB→BC)
+  → aabbCC  (using aB→ab, bB→bb)
+  → aabbcc  (using bC→bc, cC→cc) ✓</div>
+      <div class="highlight-box">This is a Type-1 (Context-Sensitive) language because aⁿbⁿcⁿ cannot be generated by any CFG. The key is that the count of a's, b's, and c's must all be equal.</div>
+    </div>
+  </div>
+
+  <!-- B8 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·8</span>
+      <span class="q-text">Construct finite automaton equivalent to regular expression (0+1)*(00+11)(0+1)*</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>The regular expression (0+1)*(00+11)(0+1)* means: <em>any string that contains "00" or "11" as a substring</em>.</p>
+      <h4>NFA Construction</h4>
+      <p>We design states to detect "00" or "11" appearing anywhere in the string:</p>
+      <div class="code-block">States: q0 (start), q1, q2 (detect 0s), q3, q4 (detect 1s), q5 (accept)
+
+Transitions for detecting "00":
+q0 --0--> q1
+q1 --0--> q2 (found "00")
+q2 --0,1--> q5
+
+Transitions for detecting "11":
+q0 --1--> q3
+q3 --1--> q4 (found "11")
+q4 --0,1--> q5
+
+Self-loops (match any prefix):
+q0 --0,1--> q0 (stay until pattern starts)
+q5 --0,1--> q5 (stay after pattern found)</div>
+      <h4>DFA (after conversion)</h4>
+      <table>
+        <tr><th>State</th><th>Meaning</th><th>On 0</th><th>On 1</th></tr>
+        <tr><td>→ A</td><td>Start</td><td>B</td><td>C</td></tr>
+        <tr><td>B</td><td>Last was 0</td><td>D*</td><td>C</td></tr>
+        <tr><td>C</td><td>Last was 1</td><td>B</td><td>D*</td></tr>
+        <tr><td>D* (accept)</td><td>Found 00 or 11</td><td>D*</td><td>D*</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- B9 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·9</span>
+      <span class="q-text">Design a PDA accepting {aⁿbᵐcⁿ | m, n ≥ 1} by null store. Also PDA for equal a's and b's.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>PDA for {aⁿbᵐcⁿ | m, n ≥ 1}</h4>
+      <p>Strategy: Push 'A' for each 'a'. Skip all b's. Pop 'A' for each 'c'. Accept when stack empty.</p>
+      <div class="code-block">States: q0, q1, q2, q3(accept)
+Stack bottom: Z
+
+δ(q0, a, Z) = (q0, AZ)      push A for first 'a'
+δ(q0, a, A) = (q0, AA)      push A for each 'a'
+δ(q0, b, A) = (q1, A)       start reading b's (don't pop)
+δ(q1, b, A) = (q1, A)       skip more b's
+δ(q1, c, A) = (q2, ε)       start matching c's with A's
+δ(q2, c, A) = (q2, ε)       pop A per c
+δ(q2, ε, Z) = (q3, ε)       accept by empty stack</div>
+      <h4>PDA for Equal Number of a's and b's over {a,b}</h4>
+      <div class="code-block">Idea: Push A for 'a', push B for 'b'.
+If top of stack matches: pop (cancel out); else push.
+
+δ(q0, a, Z) = (q0, AZ)
+δ(q0, a, A) = (q0, AA)
+δ(q0, a, B) = (q0, ε)    'a' cancels one 'b'
+δ(q0, b, Z) = (q0, BZ)
+δ(q0, b, B) = (q0, BB)
+δ(q0, b, A) = (q0, ε)    'b' cancels one 'a'
+δ(q0, ε, Z) = (q1, ε)    empty stack → accept</div>
+    </div>
+  </div>
+
+  <!-- B10 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num b">B·10</span>
+      <span class="q-text">Design a Mealy Machine that computes 2's complement of binary input.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <p>To find 2's complement: scan from right to left, keep all trailing 0s as 0s, keep the first 1 as 1, then flip all remaining bits.</p>
+      <h4>States</h4>
+      <ul>
+        <li><strong>q0</strong>: Haven't seen first '1' yet from the right (copy 0s as 0)</li>
+        <li><strong>q1</strong>: Have seen first '1' (now flip remaining bits)</li>
+      </ul>
+      <h4>Mealy Transition Table</h4>
+      <table>
+        <tr><th>State</th><th>Input</th><th>Output</th><th>Next State</th></tr>
+        <tr><td>q0</td><td>0</td><td>0</td><td>q0</td></tr>
+        <tr><td>q0</td><td>1</td><td>1</td><td>q1</td></tr>
+        <tr><td>q1</td><td>0</td><td>1</td><td>q1</td></tr>
+        <tr><td>q1</td><td>1</td><td>0</td><td>q1</td></tr>
+      </table>
+      <h4>Example</h4>
+      <div class="code-block">Input  (right to left): 0 1 1 0 0
+Output (right to left): 0 1 0 1 1 ← (reading right to left)
+So 2's complement of 00110 = 11010 ✓
+
+Verify: 00110 (6) + 11010 (?) = 100000 → lower 5 bits = 00000 ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PART C ===================== -->
+<div id="partC" class="section">
+  <div class="section-header">
+    <div class="section-icon">🧠</div>
+    <div>
+      <div class="section-title">Part C — Descriptive & Design Questions</div>
+      <div class="section-sub">Attempt any 3 · 10 marks each</div>
+    </div>
+  </div>
+
+  <!-- C1 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·1</span>
+      <span class="q-text">Elaborate pumping lemma for regular language. Show that L = {aⁿbⁿ | n > 0} is not regular.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Pumping Lemma for Regular Languages</h4>
+      <p>The pumping lemma is a tool to <strong>prove that a language is NOT regular</strong>. It states:</p>
+      <div class="highlight-box">
+        If L is a regular language, then there exists a constant p (pumping length, p ≥ 1) such that every string w in L with |w| ≥ p can be split into three parts: w = xyz, where:<br>
+        1. |y| ≥ 1 (y is non-empty)<br>
+        2. |xy| ≤ p (x and y together don't exceed length p)<br>
+        3. For all i ≥ 0: xyⁱz ∈ L (pumping y any number of times keeps string in L)
+      </div>
+      <h4>Proof that L = {aⁿbⁿ | n > 0} is NOT regular</h4>
+      <p><strong>Proof by contradiction:</strong> Assume L is regular. Then pumping lemma must hold.</p>
+      <ol>
+        <li>Let p be the pumping length.</li>
+        <li>Choose w = aᵖbᵖ ∈ L. Clearly |w| = 2p ≥ p. ✓</li>
+        <li>By pumping lemma, w = xyz where |xy| ≤ p and |y| ≥ 1.</li>
+        <li>Since |xy| ≤ p, both x and y consist entirely of a's (they fall within the first p characters).</li>
+        <li>So y = aᵏ for some k ≥ 1.</li>
+        <li>Now pump i = 2: xy²z = aᵖ⁺ᵏbᵖ. Since k ≥ 1, this has MORE a's than b's.</li>
+        <li>So xy²z ∉ L — <strong>contradiction!</strong></li>
+      </ol>
+      <div class="info-box">Therefore, L = {aⁿbⁿ | n > 0} is NOT regular. It requires a stack to count, which is why it's context-free (recognized by PDA).</div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·2</span>
+      <span class="q-text">Deduce Myhill-Nerode theorem and prove L = {w ∈ {a,b}* | w has even number of a's} is regular.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Myhill-Nerode Theorem</h4>
+      <p>The theorem provides a necessary and sufficient condition for a language to be regular:</p>
+      <div class="highlight-box">
+        A language L is regular if and only if the number of equivalence classes of the relation ≡L is finite.<br><br>
+        Two strings x and y are equivalent (x ≡L y) if and only if:<br>
+        For every string z, xz ∈ L ↔ yz ∈ L<br>
+        (x and y are "indistinguishable" by any future continuation)
+      </div>
+      <p>Each equivalence class corresponds to exactly one state in the minimal DFA for L.</p>
+      <h4>Proving L = {w | w has even number of a's} is regular</h4>
+      <p>Find the equivalence classes of ≡L:</p>
+      <ul>
+        <li><strong>Class [ε]</strong>: strings with even number of a's (including ε, "b", "aa", "bb", "bab", …)</li>
+        <li><strong>Class [a]</strong>: strings with odd number of a's ("a", "ba", "ab", "aab", …)</li>
+      </ul>
+      <p>These are exactly 2 equivalence classes → <strong>only 2 states needed</strong>.</p>
+      <h4>Minimal DFA</h4>
+      <table>
+        <tr><th>State</th><th>Meaning</th><th>On a</th><th>On b</th></tr>
+        <tr><td>→ q0* (accept)</td><td>Even a's seen</td><td>q1</td><td>q0</td></tr>
+        <tr><td>q1</td><td>Odd a's seen</td><td>q0</td><td>q1</td></tr>
+      </table>
+      <p>Since there are finitely many (= 2) equivalence classes, the language is <strong>regular</strong> ✓</p>
+      <div class="info-box">Myhill-Nerode also gives us the minimum number of states needed in any DFA for L, and can prove non-regularity when infinitely many classes exist.</div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·3</span>
+      <span class="q-text">Explain conversion of Finite Automata to Regular Expression and vice versa.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Regular Expression → Finite Automaton (Thomson's Construction)</h4>
+      <p>Every regular expression can be converted to an NFA using these rules:</p>
+      <div class="code-block">Primitive cases:
+  ε       → NFA: →(q0)--ε--→((q1))
+  a       → NFA: →(q0)--a--→((q1))
+
+Composition rules:
+  r + s   → Union NFA (new start with ε to both, new accept from both)
+  r · s   → Concatenation (connect accept of r to start of s via ε)
+  r*      → Kleene Star (add ε loops back and ε to new accept)</div>
+      <p>Then convert NFA → DFA using subset construction if needed.</p>
+      <h4>Finite Automaton → Regular Expression (State Elimination Method)</h4>
+      <p>Steps:</p>
+      <ol>
+        <li>Add a new start state q_s and new accept state q_a with ε-transitions</li>
+        <li>One by one, eliminate intermediate states</li>
+        <li>When eliminating state q with incoming edge r₁ and outgoing edge r₂, and self-loop r_s: replace with combined edge r₁(r_s)*r₂</li>
+        <li>Continue until only q_s and q_a remain — the label on the edge between them is the regular expression</li>
+      </ol>
+      <h4>Example: DFA for even-length strings over {a}</h4>
+      <div class="code-block">DFA: →(q0)--a--(q1)--a--→(q0) [q0 is accept]
+Regular Expression: (aa)*</div>
+      <div class="highlight-box">Key theorem: Regular Expressions, DFAs, and NFAs all describe exactly the same class of languages — Regular Languages. They are three equivalent representations.</div>
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·4</span>
+      <span class="q-text">Discuss the solution of Travelling Salesman Problem with a real-world example.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Problem Definition</h4>
+      <p>The <strong>Travelling Salesman Problem (TSP)</strong>: Given n cities and distances between each pair, find the shortest route that visits every city exactly once and returns to the starting city.</p>
+      <h4>Real-World Example</h4>
+      <p>A delivery person in Jaipur must deliver packages to these areas and return to their depot:</p>
+      <div class="code-block">Cities: Depot(D), Malviya Nagar(M), C-Scheme(C), Vaishali Nagar(V), Mansarovar(X)
+Distances (km):
+D-M: 5, D-C: 8, D-V: 12, D-X: 10
+M-C: 4, M-V: 9, M-X: 7
+C-V: 6, C-X: 5
+V-X: 3</div>
+      <h4>Exact Solution: Brute Force</h4>
+      <p>For n cities: (n-1)!/2 routes to check. For 5 cities = 12 routes. For 20 cities = 60 billion routes. Clearly impractical for large n → TSP is NP-Hard.</p>
+      <h4>Approximate Solutions</h4>
+      <ul>
+        <li><strong>Nearest Neighbor Heuristic:</strong> Always go to the closest unvisited city. Fast but not optimal.</li>
+        <li><strong>Dynamic Programming (Held-Karp):</strong> Exact, O(2ⁿ × n²) — better than brute force but still exponential.</li>
+        <li><strong>Genetic Algorithms:</strong> Evolutionary approach — good approximate solutions.</li>
+        <li><strong>Simulated Annealing:</strong> Probabilistic optimization — widely used in practice.</li>
+      </ul>
+      <h4>Why TSP is NP-Complete</h4>
+      <p>TSP is NP-Hard because every Hamiltonian Path problem (itself NP-Complete) reduces to TSP in polynomial time. It is also in NP (a given tour can be verified in polynomial time) → hence NP-Complete.</p>
+      <div class="highlight-box">Real applications: Package delivery routing (FedEx, Amazon), circuit board drilling, DNA sequencing, airline scheduling.</div>
+    </div>
+  </div>
+
+  <!-- C5 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·5</span>
+      <span class="q-text">Explain Universal Turing Machine and Multitrack Turing Machine with examples.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Universal Turing Machine (UTM)</h4>
+      <p>A <strong>Universal Turing Machine</strong> is a special TM that can simulate any other Turing Machine. It takes as input:</p>
+      <ul>
+        <li>The description (encoding) of any TM M</li>
+        <li>An input string w</li>
+      </ul>
+      <p>And simulates M running on w — accepting if M accepts, rejecting if M rejects, looping if M loops.</p>
+      <div class="code-block">UTM Input: ⟨M, w⟩  (encoded description of TM + input)
+UTM Output: Same as M would produce on w
+
+The tape of UTM contains:
+  [Encoding of M's transitions] [Separator] [Input w] [Separator] [Current state]</div>
+      <h4>Significance of UTM</h4>
+      <ul>
+        <li>Theoretical basis of modern computers — one machine that can run any program</li>
+        <li>Proves that a single general-purpose computer can simulate any special-purpose computer</li>
+        <li>Foundation for operating systems and virtual machines</li>
+      </ul>
+      <h4>Multitrack Turing Machine</h4>
+      <p>A <strong>Multitrack TM</strong> has a single tape divided into multiple tracks (rows). The read/write head reads and writes all tracks simultaneously at each tape position.</p>
+      <div class="code-block">Tape structure:
+Position:  1    2    3    4    5
+Track 1:  [a]  [b]  [a]  [b]  [ ]
+Track 2:  [X]  [Y]  [X]  [Y]  [ ]
+Track 3:  [1]  [0]  [1]  [0]  [ ]
+
+Each cell contains a k-tuple of symbols (one per track)</div>
+      <h4>Use of Multitrack TM</h4>
+      <ul>
+        <li>Track 1: Store original input</li>
+        <li>Track 2: Store working/scratch data</li>
+        <li>Track 3: Store output</li>
+      </ul>
+      <div class="info-box">Multitrack TMs are equivalent in power to single-track TMs — they don't recognize any new languages, just make some algorithms easier to describe. A k-track TM can always be simulated by a 1-track TM.</div>
+    </div>
+  </div>
+
+  <!-- C6 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·6</span>
+      <span class="q-text">Minimize the given DFA (states a,b,c,d,e,f with transitions on 0 and 1).</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>DFA Minimization — Table Filling Algorithm</h4>
+      <p>Steps to minimize any DFA:</p>
+      <ol>
+        <li><strong>Remove unreachable states</strong> — states never visited from start state</li>
+        <li><strong>Partition states</strong> into: F (final/accept states) and Q-F (non-final states)</li>
+        <li><strong>Refine partitions</strong>: Two states p, q are distinguishable if on some input, one goes to accept and other to non-accept</li>
+        <li><strong>Mark pairs</strong> using table-filling: mark (p,q) if δ(p,a) and δ(q,a) are already marked</li>
+        <li><strong>Merge</strong> all unmarked pairs (they are equivalent states)</li>
+      </ol>
+      <h4>For the given DFA (from 2024 paper)</h4>
+      <div class="code-block">States: a(start), b, c, d, e(accept), f(accept)
+Step 1: All states reachable — none removed
+Step 2: Non-final = {a,b,c,d}, Final = {e,f}
+Step 3: Mark all (final, non-final) pairs as distinguishable
+Step 4: Check transitions:
+  - δ(b,1)=d, δ(d,1)=f: f is final, so (b,d) distinguishable
+  - δ(b,0)=a, δ(d,0)=e: one final, one not → mark
+  Continue refinement...
+Step 5: Merge equivalent states → reduced DFA</div>
+      <div class="highlight-box">DFA minimization produces the unique (up to renaming) minimal DFA for a language. It is important for efficient hardware implementation and lexical analyzers.</div>
+    </div>
+  </div>
+
+  <!-- C7 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·7</span>
+      <span class="q-text">Convert CFG G = (S→BSB|B|ε, B→00|ε) to Chomsky Normal Form (CNF).</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Steps to Convert to CNF</h4>
+      <p>Given: S → BSB | B | ε, B → 00 | ε</p>
+      <h4>Step 1: Handle Start Symbol</h4>
+      <p>Add S₀ → S (new start if S appears on right side)</p>
+      <h4>Step 2: Eliminate ε-productions</h4>
+      <div class="code-block">Nullable variables: B (B→ε), S (S→B→ε)
+Remove ε-productions and add alternatives:
+  S → BSB | BS | SB | S | B | ε
+  B → 00
+  S → ε is removed (handle via S₀)
+  S₀ → S | ε</div>
+      <h4>Step 3: Eliminate Unit Productions</h4>
+      <div class="code-block">S → B is a unit production
+Substitute: S → 00 (from B→00)
+Remove S → B, S → S</div>
+      <h4>Step 4: Eliminate Long Productions</h4>
+      <div class="code-block">S → BSB needs breaking (3 symbols):
+  Introduce: X → SB
+  S → BX  (now binary ✓)
+
+B → 00 needs a terminal variable:
+  Introduce: Y → 0
+  B → YY  (now binary ✓)</div>
+      <h4>Final CNF Grammar</h4>
+      <div class="code-block">S₀ → S | ε
+S  → BX | BS | SB | YY
+X  → SB
+B  → YY
+Y  → 0</div>
+      <div class="info-box">CNF is used in the CYK (Cocke-Younger-Kasami) parsing algorithm which decides in O(n³) whether a string belongs to a CFL.</div>
+    </div>
+  </div>
+
+  <!-- C8 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·8</span>
+      <span class="q-text">Show that L = {aⁿbᵐ : n ≠ m} is not regular. Leftmost/Rightmost derivation and Sentential forms.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Part 1: L = {aⁿbᵐ | n ≠ m} is not regular</h4>
+      <p>Use the pumping lemma. Assume L is regular with pumping length p.</p>
+      <ol>
+        <li>Choose w = aᵖbᵖ⁺ᵖ = aᵖb²ᵖ — this is in L because p ≠ 2p. |w| ≥ p. ✓</li>
+        <li>Pump: w = xyz, |xy| ≤ p, |y| ≥ 1. So y = aᵏ (all a's), k ≥ 1.</li>
+        <li>Pump with i = 0: xz = aᵖ⁻ᵏb²ᵖ. Need p-k ≠ 2p → k ≠ -p. True since k ≥ 1. So xz ∈ L. ✓</li>
+        <li>Pump with i such that p+k(i-1) = 2p → i = (p+k)/k. At this i: aᵖ⁺ᵏ⁽ⁱ⁻¹⁾b²ᵖ = a²ᵖb²ᵖ ∉ L!</li>
+      </ol>
+      <p>Contradiction → L is not regular ✓</p>
+      <h4>Part 2: Leftmost and Rightmost Derivation</h4>
+      <p>Grammar: S → 0B|1A, A → 0|0S|1AA, B → 1|1S|0BB. String: 00110101</p>
+      <div class="code-block">Leftmost Derivation: Always expand the LEFTMOST non-terminal
+S ⇒ 0B ⇒ 00BB ⇒ 001BB ⇒ ...
+
+Rightmost Derivation: Always expand the RIGHTMOST non-terminal
+S ⇒ 0B ⇒ 0B (expand rightmost) ...</div>
+      <h4>Sentential Forms</h4>
+      <p>A <strong>sentential form</strong> is any string of terminals and non-terminals that can be derived from the start symbol S. A <strong>sentence</strong> is a sentential form with only terminals.</p>
+      <h4>Null Production</h4>
+      <p>A → ε. Allows deriving the empty string. Eliminated in CNF by adding all nullable combinations.</p>
+    </div>
+  </div>
+
+  <!-- C9 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·9</span>
+      <span class="q-text">Design a Turing Machine over {1,b} to compute concatenation of two words w₁w₂.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Problem</h4>
+      <p>Input: (w₁, w₂) where words are over alphabet {1} and separated by 'b'. Output: w₁w₂ (remove the separator 'b').</p>
+      <p>Example: Input tape: <code>111 b 11</code> → Output tape: <code>111 11</code></p>
+      <h4>Strategy</h4>
+      <ol>
+        <li>Scan right to find the 'b' separator</li>
+        <li>Replace 'b' with the first symbol of w₂</li>
+        <li>Shift w₂ left by one position (overwriting 'b')</li>
+        <li>Result: w₁ immediately followed by w₂</li>
+      </ol>
+      <h4>TM Design</h4>
+      <div class="code-block">States: q0, q1, q2, q3(accept)
+Tape: [1][1][1][b][1][1][B]...
+
+Phase 1: Scan to find 'b'
+  q0, 1 → q0, 1, R    (skip all 1s of w₁)
+  q0, b → q1, b, R    (found separator)
+
+Phase 2: Shift w₂ left
+  q1, 1 → q2, b, L    (pick up '1', mark with b temporarily)
+  q2, b → q2, 1, L    (shift: place '1' where 'b' was)
+  q2, 1 → q2, 1, L    (continue shifting left... complex)
+
+Simpler approach: Copy symbol by symbol
+  q1, 1 → q1, X, R    (mark current pos with X)
+  (go back to separator, replace with 1)
+  (continue until w₂ is all copied)
+
+Final: all b's removed, w₁w₂ on tape → q3 (accept)</div>
+      <div class="info-box">This TM computes a computable function f(w₁,w₂) = w₁w₂. It demonstrates TMs as transducers.</div>
+    </div>
+  </div>
+
+  <!-- C10 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-num c">C·10</span>
+      <span class="q-text">Explain the Travelling Salesman Problem. Why is it NP-Complete?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">// Answer</div>
+      <h4>Travelling Salesman Problem (TSP) — Formal Definition</h4>
+      <p>Given: A complete weighted graph G = (V, E) with n cities and distances d(i,j) between city i and city j.</p>
+      <p>Find: A Hamiltonian cycle (visiting every city exactly once) with minimum total distance.</p>
+      <h4>Decision Version of TSP</h4>
+      <p>"Does there exist a tour of total length ≤ k?"</p>
+      <h4>Why TSP is NP-Complete</h4>
+      <p><strong>1. TSP is in NP:</strong> Given a tour, we can verify its total length in polynomial time. ✓</p>
+      <p><strong>2. TSP is NP-Hard:</strong> The Hamiltonian Cycle problem (known NP-Complete) reduces to TSP:</p>
+      <div class="code-block">Reduction: Given a graph G for Hamiltonian Cycle:
+  Build TSP instance with:
+  - Same vertices as G
+  - Edge weight 0 if edge exists in G, weight 1 if not
+  - Ask: is there a tour of cost 0?
+  
+  G has Hamiltonian Cycle ↔ TSP has tour of cost 0
+  This reduction is polynomial → TSP is NP-Hard ✓</div>
+      <h4>Algorithms for TSP</h4>
+      <table>
+        <tr><th>Algorithm</th><th>Type</th><th>Complexity</th><th>Guarantee</th></tr>
+        <tr><td>Brute Force</td><td>Exact</td><td>O(n!)</td><td>Optimal</td></tr>
+        <tr><td>Held-Karp DP</td><td>Exact</td><td>O(2ⁿ·n²)</td><td>Optimal</td></tr>
+        <tr><td>Nearest Neighbor</td><td>Heuristic</td><td>O(n²)</td><td>~25% from optimal</td></tr>
+        <tr><td>Christofides</td><td>Approximation</td><td>Polynomial</td><td>≤ 1.5× optimal</td></tr>
+      </table>
+      <div class="highlight-box">TSP is one of the most studied problems in computer science. Its applications include logistics, manufacturing, DNA sequencing, and route optimization for delivery services like Zomato, Swiggy, and Amazon.</div>
+    </div>
+  </div>
+
+</div><!-- end Part C -->
+
+</div><!-- end container -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(card) {
+  card.classList.toggle('open');
+}
+
+// Open first card by default
+document.querySelector('.q-card').classList.add('open');
+</script>
+</body>
+</html>
